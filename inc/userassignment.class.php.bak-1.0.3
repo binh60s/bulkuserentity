@@ -1,0 +1,160 @@
+<?php
+/**
+ * Bulk User Entity Assignment logic for GLPI 10.0.x.
+ *
+ * Adds Profile_User authorization rows only. Does not change users' default
+ * entities and does not delete/replace existing authorizations.
+ */
+class PluginBulkuserentityUserassignment
+{
+    public static function canUse()
+    {
+        return Session::haveRight('user', UPDATE);
+    }
+
+    public static function getUsers()
+    {
+        global $DB;
+
+        // TS24 has fewer than 200 accounts, so display all non-deleted users.
+        // Do not filter the display list with User::canViewItem(): in GLPI 10
+        // this checks the target user's assigned authorization entities and may
+        // hide accounts even for a manager operating at Root/Full structure.
+        // Authorization is still validated individually in execute() before
+        // attempting to grant a Profile_User row.
+        $iterator = $DB->request([
+            'SELECT'  => [
+                'id', 'name', 'realname', 'firstname', 'entities_id',
+                'is_active', 'is_deleted',
+            ],
+            'FROM'    => 'glpi_users',
+            'WHERE'   => ['is_deleted' => 0],
+            'ORDERBY' => ['realname', 'firstname', 'name'],
+        ]);
+
+        $users = [];
+        foreach ($iterator as $row) {
+            $users[] = $row;
+        }
+        return $users;
+    }
+
+    public static function getEntities()
+    {
+        global $DB;
+
+        $entities = array_map('intval', $_SESSION['glpiactiveentities'] ?? []);
+        $where = [];
+        if (!Session::canViewAllEntities()) {
+            if (!$entities) {
+                return [];
+            }
+            $where['id'] = $entities;
+        }
+
+        $iterator = $DB->request([
+            'SELECT'  => ['id', 'name', 'completename'],
+            'FROM'    => 'glpi_entities',
+            'WHERE'   => $where,
+            'ORDERBY' => 'completename',
+        ]);
+        $result = [];
+        foreach ($iterator as $row) {
+            $result[(int)$row['id']] = $row;
+        }
+        return $result;
+    }
+
+    public static function getGrantableProfiles()
+    {
+        global $DB;
+
+        $iterator = $DB->request([
+            'SELECT'  => ['id', 'name', 'interface'],
+            'FROM'    => 'glpi_profiles',
+            'ORDERBY' => 'name',
+        ]);
+        $profiles = [];
+        foreach ($iterator as $row) {
+            $pid = (int)$row['id'];
+            // Never offer the Super-Admin profile through this bulk tool.
+            if (strcasecmp(trim($row['name']), 'Super-Admin') === 0) {
+                continue;
+            }
+            if (Profile::currentUserHaveMoreRightThan([$pid])) {
+                $profiles[$pid] = $row;
+            }
+        }
+        return $profiles;
+    }
+
+    public static function execute($userIds, $entityId, $profileId, $recursive)
+    {
+        $summary = ['added' => 0, 'existing' => 0, 'failed' => 0, 'details' => []];
+
+        if (!self::canUse()) {
+            throw new RuntimeException(__('You do not have permission to use this function.'));
+        }
+
+        $entityId = (int)$entityId;
+        $profileId = (int)$profileId;
+        $recursive = (int)(bool)$recursive;
+
+        $entities = self::getEntities();
+        $profiles = self::getGrantableProfiles();
+        if (!isset($entities[$entityId])) {
+            throw new RuntimeException(__('The selected entity is not available in your active entities.'));
+        }
+        if (!isset($profiles[$profileId])) {
+            throw new RuntimeException(__('The selected profile is not grantable by your current profile.'));
+        }
+        if (!Session::haveAccessToEntity($entityId)) {
+            throw new RuntimeException(__('You do not have access to the selected entity.'));
+        }
+
+        $userIds = array_values(array_unique(array_filter(array_map('intval', (array)$userIds))));
+        if (count($userIds) === 0) {
+            throw new RuntimeException(__('No users were selected.'));
+        }
+
+        foreach ($userIds as $userId) {
+            $user = new User();
+            if (!$user->getFromDB($userId) || !$user->can($userId, READ)) {
+                $summary['failed']++;
+                $summary['details'][] = ['user' => (string)$userId, 'status' => 'failed', 'message' => __('User is unavailable or not readable.')];
+                continue;
+            }
+
+            $link = new Profile_User();
+            $criteria = [
+                'users_id'    => $userId,
+                'profiles_id' => $profileId,
+                'entities_id' => $entityId,
+            ];
+            if ($link->getFromDBByCrit($criteria)) {
+                // Preserve the existing authorization; do not change its recursion.
+                $summary['existing']++;
+                $summary['details'][] = ['user' => $user->getName(), 'status' => 'existing', 'message' => __('Authorization already exists; unchanged.')];
+                continue;
+            }
+
+            $linkId = $link->add([
+                'users_id'    => $userId,
+                'profiles_id' => $profileId,
+                'entities_id' => $entityId,
+                'is_recursive' => $recursive,
+                'is_dynamic'   => 0,
+            ]);
+
+            if ($linkId) {
+                $summary['added']++;
+                $summary['details'][] = ['user' => $user->getName(), 'status' => 'added', 'message' => __('Authorization added.')];
+            } else {
+                $summary['failed']++;
+                $summary['details'][] = ['user' => $user->getName(), 'status' => 'failed', 'message' => __('GLPI refused to add the authorization (rights/entity/profile checks).')];
+            }
+        }
+
+        return $summary;
+    }
+}

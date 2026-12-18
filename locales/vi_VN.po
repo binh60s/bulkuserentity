@@ -1,0 +1,170 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Bulk User Entity Assignment 1.0.4\n"
+"Language: vi_VN\n"
+"PO-Revision-Date: 2026-12-03 10:00+0700\n"
+"Last-Translator: TS24\n"
+"Language-Team: Vietnamese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Entity"
+msgstr "Phòng ban"
+
+msgid "Bulk User Entity Assignment"
+msgstr "Chuyển Phòng ban"
+
+msgid "Assignment results"
+msgstr "Kết quả gán"
+
+msgid "Authorization added: %d"
+msgstr "Số phân quyền đã thêm: %d"
+
+msgid "Authorization already existed: %d"
+msgstr "Số phân quyền đã tồn tại: %d"
+
+msgid "Default entity changed: %d"
+msgstr "Số người đã đổi Phòng ban mặc định: %d"
+
+msgid "Default entity already correct: %d"
+msgstr "Số người đã có Phòng ban mặc định chính xác: %d"
+
+msgid "Failed / partial: %d"
+msgstr "Thất bại / một phần: %d"
+
+msgid "User"
+msgstr "Người dùng"
+
+msgid "Result"
+msgstr "Kết quả"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "No accessible entity or grantable profile is available for this operation."
+msgstr "Không có Phòng ban khả dụng hoặc Cấp bậc được phép cấp cho thao tác này."
+
+msgid "Select all users"
+msgstr "Chọn tất cả người dùng"
+
+msgid "selected"
+msgstr "đã chọn"
+
+msgid "Select"
+msgstr "Chọn"
+
+msgid "Username"
+msgstr "Tên đăng nhập"
+
+msgid "Last name"
+msgstr "Họ"
+
+msgid "First name"
+msgstr "Tên"
+
+msgid "Default entity"
+msgstr "Phòng ban mặc định"
+
+msgid "Active"
+msgstr "Hoạt động"
+
+msgid "Yes"
+msgstr "Có"
+
+msgid "No"
+msgstr "Không"
+
+msgid "Target entity"
+msgstr "Phòng ban chuyển đến"
+
+msgid "Select an entity"
+msgstr "Chọn Phòng ban"
+
+msgid "Profile"
+msgstr "Cấp bậc"
+
+msgid "Select a profile"
+msgstr "Chọn Cấp bậc"
+
+msgid "Recursive (apply to sub-entities)"
+msgstr "Đệ quy (áp dụng cho các Phòng ban cấp dưới)"
+
+msgid "Execute"
+msgstr "Thực hiện"
+
+msgid "Select at least one user."
+msgstr "Hãy chọn ít nhất một người."
+
+msgid "Confirm applying the selected profile authorization and setting the selected entity as Default Entity for"
+msgstr "Xác nhận cấp quyền theo Cấp bậc đã chọn và đặt Phòng ban được chọn làm Phòng ban mặc định cho"
+
+msgid "Existing authorizations will be preserved. Existing authorization recursion will not be changed."
+msgstr "Các phân quyền hiện có sẽ được giữ nguyên. Thiết lập đệ quy của phân quyền hiện có sẽ không thay đổi."
+
+msgid "You do not have permission to use this function."
+msgstr "Bạn không có quyền sử dụng chức năng này."
+
+msgid "The selected entity is not available in your active entities."
+msgstr "Phòng ban được chọn không nằm trong danh sách đang hoạt động."
+
+msgid "The selected profile is not grantable by your current profile."
+msgstr "Cấp bậc được chọn không được phép cấp bởi Cấp bậc hiện tại của bạn."
+
+msgid "You do not have access to the selected entity."
+msgstr "Bạn không có quyền truy cập Phòng ban được chọn."
+
+msgid "No users were selected."
+msgstr "Chưa có người dùng nào được chọn."
+
+msgid "User is unavailable or not readable; no changes made."
+msgstr "Người dùng không tồn tại hoặc không thể xem; không có thay đổi nào được thực hiện."
+
+msgid "Authorization could not be added; default entity was not changed. GLPI rejected the authorization (rights/entity/profile checks)."
+msgstr "Không thể thêm phân quyền; Phòng ban mặc định không được thay đổi. GLPI đã từ chối phân quyền (kiểm tra quyền, Phòng ban hoặc Cấp bậc)."
+
+msgid "Authorization "
+msgstr "Phân quyền "
+
+msgid ", but User could not be reloaded; default entity was not changed."
+msgstr ", nhưng không thể tải lại thông tin người dùng; Phòng ban mặc định không thay đổi."
+
+msgid "Authorization added. "
+msgstr "Đã thêm phân quyền. "
+
+msgid "Authorization already existed and was preserved. "
+msgstr "Phân quyền đã tồn tại và được giữ nguyên. "
+
+msgid "Existing authorization preserved. "
+msgstr "Phân quyền hiện có được giữ nguyên. "
+
+msgid "Default entity was already correct; no update needed."
+msgstr "Phòng ban mặc định đã chính xác; không cần cập nhật."
+
+msgid "Default entity was not changed: insufficient User update permission in this entity context."
+msgstr "Phòng ban mặc định không thay đổi: không đủ quyền cập nhật người dùng trong phạm vi Phòng ban này."
+
+msgid "Default entity changed successfully."
+msgstr "Đã thay đổi Phòng ban mặc định thành công."
+
+msgid "Default entity update failed or could not be verified; no authorization was removed."
+msgstr "Cập nhật Phòng ban mặc định thất bại hoặc không thể xác minh; không có phân quyền nào bị gỡ bỏ."
+
+msgid "Click to sort"
+msgstr "Nhấn để sắp xếp"
+
+msgid "Success"
+msgstr "Thành công"
+
+msgid "Partial"
+msgstr "Một phần"
+
+msgid "Failed"
+msgstr "Thất bại"
+
+msgid "Authorization added"
+msgstr "Đã thêm phân quyền"
+
+msgid "Authorization already existed and was preserved"
+msgstr "Phân quyền đã tồn tại và được giữ nguyên"
